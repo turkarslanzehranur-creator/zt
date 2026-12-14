@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e8ef">
+<title>Zehra Türkarslan | Kişisel CV</title>
+
+<style>
+:root {
+ --pink:#d98eaa;
+ --deep:#9f5d78;
+ --pale:#fff7fa;
+ --rose:#f5dce6;
+ --ink:#44363d;
+ --muted:#887780;
+ --line:#f0dce5;
+}
+
+* {box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+ margin:0;
+ background:linear-gradient(135deg,#fff9fb,#f8e9ef 55%,#fff7fa);
+ color:var(--ink);
+ font-family:"Segoe UI",Arial,sans-serif;
+ line-height:1.6;
+}
+
+button {font:inherit;cursor:pointer}
+
+.topbar {
+ max-width:1120px;
+ margin:22px auto 0;
+ padding:0 22px;
+ display:flex;
+ justify-content:flex-end;
+ gap:10px;
+}
+
+.pill {
+ border:1px solid #e8c9d7;
+ background:#fff9fc;
+ color:var(--deep);
+ border-radius:999px;
+ padding:9px 15px;
+ font-weight:bold;
+}
+
+.wrap {
+ max-width:1120px;
+ margin:18px auto 60px;
+ padding:0 22px;
+}
+
+.hero {
+ background:white;
+ border:1px solid #f0dce5;
+ border-radius:30px;
+ padding:54px 58px;
+ box-shadow:0 20px 55px #9f5d7812;
+ display:grid;
+ grid-template-columns:1.4fr .6fr;
+ gap:30px;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+}
+
+.hero:after {
+ content:"";
+ position:absolute;
+ width:330px;
+ height:330px;
+ border-radius:50%;
+ background:#f9e6ee;
+ right:-120px;
+ top:-150px;
+}
+
+.hero-copy,.hero-art {
+ position:relative;
+ z-index:1;
+}
+
+.eyebrow {
+ display:inline-block;
+ color:var(--deep);
+ background:#fbedf3;
+ border-radius:99px;
+ padding:7px 13px;
+ font-size:12px;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+ font-weight:800;
+}
+
+h1 {
+ font-size:clamp(38px,6vw,65px);
+ line-height:1.06;
+ margin:18px 0 12px;
+ color:#4a3740;
+}
+
+.hero p {
+ max-width:620px;
+ color:var(--muted);
+ font-size:17px;
+ margin-bottom:24px;
+}
+
+.hero-actions {
+ display:flex;
+ flex-wrap:wrap;
+ gap:11px;
+}
+
+.primary {
+ background:var(--deep);
+ color:white;
+ border:0;
+ border-radius:99px;
+ padding:12px 19px;
+ font-weight:bold;
+}
+
+.secondary {
+ background:white;
+ border:1px solid #e7c8d6;
+ color:var(--deep);
+ border-radius:99px;
+ padding:11px 18px;
+ font-weight:bold;
+}
+
+.hero-art {
+ justify-self:center;
+ width:220px;
+ height:220px;
+ border-radius:50%;
+ background:radial-gradient(circle,#fff 18%,#f6dce7 62%,#edc4d4 63%);
+ display:grid;
+ place-items:center;
+ color:#a75f7e;
+ font-size:75px;
+}
+
+.quick {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+ margin:18px 0 28px;
+}
+
+.quick-card {
+ background:#ffffffc9;
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:17px 20px;
+}
+
+.quick-card small {
+ display:block;
+ color:var(--muted);
+ font-size:12px;
+ text-transform:uppercase;
+ font-weight:800;
+}
+
+.quick-card strong {
+ display:block;
+ margin-top:4px;
+ font-size:15px;
+}
+
+.layout {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+}
+
+.panel {
+ background:white;
+ border:1px solid var(--line);
+ border-radius:23px;
+ padding:27px;
+ box-shadow:0 12px 35px #9f5d780b;
+}
+
+.panel.wide {grid-column:1/-1}
+
+.section-title {
+ display:flex;
+ align-items:center;
+ gap:11px;
+ margin:0 0 17px;
+ font-size:21px;
+}
+
+.section-title span:first-child {
+ width:34px;
+ height:34px;
+ border-radius:12px;
+ background:#fbedf3;
+ display:grid;
+ place-items:center;
+}
+
+.about-toggle {
+ width:100%;
+ display:flex;
+ justify-content:space-between;
+ background:#fff8fb;
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:15px 17px;
+ color:var(--deep);
+ font-weight:800;
+}
+
+.about-content {
+ display:none;
+ padding:16px 5px 2px;
+ color:#71616a;
+}
+
+.about-content.open {display:block}
+
+.tags {
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+}
+
+.tag {
+ background:#fff5f8;
+ border:1px solid #f1dce5;
+ color:#80536a;
+ border-radius:99px;
+ padding:7px 12px;
+ font-size:13px;
+ font-weight:650;
+}
+
+.timeline {
+ border-left:2px solid #efd5e0;
+ margin-left:8px;
+ padding-left:20px;
+}
+
+.entry {
+ position:relative;
+ padding-bottom:18px;
+}
+
+.entry:before {
+ content:"";
+ position:absolute;
+ left:-27px;
+ top:7px;
+ width:10px;
+ height:10px;
+ border-radius:50%;
+ background:var(--pink);
+}
+
+.entry h3 {font-size:16px;margin:0}
+
+.entry p {
+ margin:3px 0 0;
+ color:var(--muted);
+ font-size:14px;
+}
+
+.gallery-intro {
+ color:var(--muted);
+ margin:-8px 0 17px;
+ font-size:14px;
+}
+
+.gallery {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+
+.photo {
+ position:relative;
+ border:0;
+ padding:0;
+ overflow:hidden;
+ border-radius:17px;
+ background:#f7e8ee;
+ min-height:220px;
+}
+
+.photo img {
+ width:100%;
+ height:280px;
+ display:block;
+ object-fit:cover;
+ transition:transform .35s;
+}
+
+.photo:hover img {transform:scale(1.04)}
+
+.photo span {
+ position:absolute;
+ left:12px;
+ bottom:12px;
+ background:#fff;
+ padding:7px 11px;
+ border-radius:99px;
+ font-size:12px;
+ font-weight:800;
+ color:#684454;
+}
+
+.contact-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.contact-item {
+ background:#fff8fb;
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:13px 15px;
+}
+
+.contact-item small {
+ display:block;
+ color:var(--muted);
+ font-size:12px;
+}
+
+.contact-item strong {font-size:14px}
+
+.footer {
+ text-align:center;
+ color:#987f8a;
+ font-size:12px;
+ padding:25px 0 0;
+}
+
+.modal {
+ position:fixed;
+ inset:0;
+ background:#24151dcc;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:22px;
+ z-index:10;
+}
+
+.modal.show {display:flex}
+
+.modal-inner {
+ max-width:min(1000px,95vw);
+ max-height:90vh;
+ position:relative;
+}
+
+.modal img {
+ max-width:100%;
+ max-height:85vh;
+ display:block;
+ border-radius:16px;
+}
+
+.close {
+ position:absolute;
+ right:-12px;
+ top:-14px;
+ border:0;
+ border-radius:50%;
+ width:38px;
+ height:38px;
+ background:white;
+ color:#654052;
+ font-size:22px;
+}
+
+@media(max-width:760px) {
+ .hero {
+  grid-template-columns:1fr;
+  padding:34px 25px;
+ }
+ .hero-art {
+  width:145px;
+  height:145px;
+  font-size:52px;
+ }
+ .quick {grid-template-columns:1fr}
+ .layout {grid-template-columns:1fr}
+ .panel.wide {grid-column:auto}
+ .gallery {grid-template-columns:1fr}
+ .photo img {height:230px}
+ .contact-grid {grid-template-columns:1fr}
+}
+
+@media print {
+ .topbar,.hero-actions,.about-toggle,.footer,.modal {
+  display:none!important;
+ }
+ .about-content {display:block!important}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+ <button class="pill" id="langBtn">🇬🇧 English</button>
+ <button class="pill" id="shareBtn">↗ <span data-tr="Paylaş" data-en="Share">Paylaş</span></button>
+</div>
+
+<main class="wrap">
+
+<header class="hero">
+
+ <div class="hero-copy">
+  <span class="eyebrow"
+   data-tr="Kişisel özgeçmiş"
+   data-en="Personal portfolio">
+   Kişisel özgeçmiş
+  </span>
+
+  <h1>Zehra<br>Türkarslan</h1>
+
+  <p
+   data-tr="İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü 2. sınıf öğrencisi. İnsan odaklı çalışmaya, gönüllülüğe ve toplumsal fayda üreten projelere ilgi duyuyorum."
+   data-en="A second-year Social Work student at Istanbul Sabahattin Zaim University. I am interested in people-centred work, volunteering and projects that create social impact.">
+   İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü 2. sınıf öğrencisi. İnsan odaklı çalışmaya, gönüllülüğe ve toplumsal fayda üreten projelere ilgi duyuyorum.
+  </p>
+
+  <div class="hero-actions">
+   <button class="primary" onclick="window.print()"
+    data-tr="CV'yi indir / yazdır"
+    data-en="Download / print CV">
+    CV'yi indir / yazdır
+   </button>
+
+   <button class="secondary"
+    onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})"
+    data-tr="Deneyimlerimi gör"
+    data-en="View my experience">
+    Deneyimlerimi gör
+   </button>
+  </div>
+ </div>
+
+ <div class="hero-art">✿</div>
+
+</header>
+
+<section class="quick">
+
+ <div class="quick-card">
+  <small data-tr="Eğitim" data-en="Education">Eğitim</small>
+  <strong data-tr="Lisans • 2. sınıf" data-en="Undergraduate • Year 2">Lisans • 2. sınıf</strong>
+ </div>
+
+ <div class="quick-card">
+  <small data-tr="Üniversite" data-en="University">Üniversite</small>
+  <strong>İstanbul Sabahattin Zaim Üniversitesi</strong>
+ </div>
+
+ <div class="quick-card">
+  <small data-tr="Bölüm" data-en="Department">Bölüm</small>
+  <strong data-tr="Sosyal Hizmet" data-en="Social Work">Sosyal Hizmet</strong>
+ </div>
+
+</section>
+
+<div class="layout">
+
+<section class="panel">
+
+ <h2 class="section-title">
+  <span>♡</span>
+  <span data-tr="Hakkımda" data-en="About me">Hakkımda</span>
+ </h2>
+
+ <button class="about-toggle" id="aboutToggle">
+  <span data-tr="Kısaca beni tanıyın" data-en="Get to know me">Kısaca beni tanıyın</span>
+  <span id="arrow">⌄</span>
+ </button>
+
+ <div class="about-content" id="aboutContent">
+  <p
+   data-tr="Sosyal Hizmet lisans eğitimime İstanbul Sabahattin Zaim Üniversitesi'nde devam ediyorum. Eğitim sürecimde insanı ve toplumu anlamaya, farklı ihtiyaçlara duyarlı yaklaşmaya ve ekip çalışmalarında sorumluluk almaya önem veriyorum. Gönüllülük faaliyetleri ve saha deneyimleriyle kendimi geliştirmeyi; öğrendiklerimi toplumsal faydaya dönüştürmeyi hedefliyorum."
+   data-en="I am pursuing my undergraduate degree in Social Work at Istanbul Sabahattin Zaim University. During my studies, I value understanding people and communities, approaching different needs with sensitivity, and taking responsibility in teamwork. I aim to grow through volunteering and field experiences and turn what I learn into meaningful social impact.">
+   Sosyal Hizmet lisans eğitimime İstanbul Sabahattin Zaim Üniversitesi'nde devam ediyorum. Eğitim sürecimde insanı ve toplumu anlamaya, farklı ihtiyaçlara duyarlı yaklaşmaya ve ekip çalışmalarında sorumluluk almaya önem veriyorum. Gönüllülük faaliyetleri ve saha deneyimleriyle kendimi geliştirmeyi; öğrendiklerimi toplumsal faydaya dönüştürmeyi hedefliyorum.
+  </p>
+ </div>
+
+</section>
+
+<section class="panel">
+
+ <h2 class="section-title">
+  <span>✧</span>
+  <span data-tr="Yetkinlikler" data-en="Skills">Yetkinlikler</span>
+ </h2>
+
+ <div class="tags">
+  <span class="tag" data-tr="Etkili iletişim" data-en="Communication">Etkili iletişim</span>
+  <span class="tag" data-tr="Takım çalışması" data-en="Teamwork">Takım çalışması</span>
+  <span class="tag" data-tr="Empati" data-en="Empathy">Empati</span>
+  <span class="tag" data-tr="Sorumluluk alma" data-en="Responsibility">Sorumluluk alma</span>
+  <span class="tag" data-tr="Organizasyon" data-en="Organization">Organizasyon</span>
+  <span class="tag" data-tr="Gözlem" data-en="Observation">Gözlem</span>
+ </div>
+
+</section>
+
+<section class="panel">
+
+ <h2 class="section-title">
+  <span>⌂</span>
+  <span data-tr="Eğitim" data-en="Education">Eğitim</span>
+ </h2>
+
+ <div class="timeline">
+  <div class="entry">
+   <h3>İstanbul Sabahattin Zaim Üniversitesi</h3>
+   <p data-tr="Sosyal Hizmet • Lisans, 2. sınıf"
+      data-en="Social Work • Undergraduate, 2nd year">
+      Sosyal Hizmet • Lisans, 2. sınıf
+   </p>
+  </div>
+ </div>
+
+</section>
+
+<section class="panel" id="experience">
+
+ <h2 class="section-title">
+  <span>♡</span>
+  <span data-tr="Gönüllülük ve saha deneyimi"
+        data-en="Volunteering & field experience">
+   Gönüllülük ve saha deneyimi
+  </span>
+ </h2>
+
+ <div class="timeline">
+  <div class="entry">
+   <h3>ACİLDER – Acil Yardım Gönüllüleri Derneği</h3>
+   <p
+    data-tr="Dernek faaliyetlerinden fotoğraf seçkisi aşağıda yer almaktadır. Görev ve tarih bilgilerini kendi deneyimine göre ekleyebilirsin."
+    data-en="A photo selection from the association's activities is shown below. You can add your specific role and dates based on your experience.">
+    Dernek faaliyetlerinden fotoğraf seçkisi aşağıda yer almaktadır. Görev ve tarih bilgilerini kendi deneyimine göre ekleyebilirsin.
+   </p>
+  </div>
+ </div>
+
+</section>
+
+<section class="panel wide">
+
+ <h2 class="section-title">
+  <span>▧</span>
+  <span data-tr="Çalıştığım yerlerden fotoğraflar"
+        data-en="Photos from my experience">
+   Çalıştığım yerlerden fotoğraflar
+  </span>
+ </h2>
+
+ <p class="gallery-intro"
+    data-tr="Fotoğraflara dokunarak büyük hâlini görüntüleyebilirsin."
+    data-en="Tap a photo to view it in a larger size.">
+  Fotoğraflara dokunarak büyük hâlini görüntüleyebilirsin.
+ </p>
+
+ <div class="gallery">
+
+  <button class="photo">
+   <img src="foto1.jpeg" alt="ACİLDER faaliyetinden fotoğraf">
+   <span data-tr="Dernek etkinliğinden" data-en="Association activity">
+    Dernek etkinliğinden
+   </span>
+  </button>
+
+  <button class="photo">
+   <img src="foto2.jpeg" alt="ACİLDER gönüllü ekibi">
+   <span data-tr="Gönüllü ekibi" data-en="Volunteer team">
+    Gönüllü ekibi
+   </span>
+  </button>
+
+ </div>
+
+</section>
+
+<section class="panel wide">
+
+ <h2 class="section-title">
+  <span>✉</span>
+  <span data-tr="İletişim" data-en="Contact">İletişim</span>
+ </h2>
+
+ <div class="contact-grid">
+
+  <div class="contact-item">
+   <small data-tr="E-posta" data-en="Email">E-posta</small>
+   <strong data-tr="E-posta adresini ekle" data-en="Add your email address">E-posta adresini ekle</strong>
+  </div>
+
+  <div class="contact-item">
+   <small data-tr="Telefon" data-en="Phone">Telefon</small>
+   <strong data-tr="Telefon numaranı ekle" data-en="Add your phone number">Telefon numaranı ekle</strong>
+  </div>
+
+  <div class="contact-item">
+   <small data-tr="Konum" data-en="Location">Konum</small>
+   <strong>İstanbul, Türkiye</strong>
+  </div>
+
+  <div class="contact-item">
+   <small data-tr="Bölüm" data-en="Department">Bölüm</small>
+   <strong data-tr="Sosyal Hizmet" data-en="Social Work">Sosyal Hizmet</strong>
+  </div>
+
+ </div>
+
+</section>
+
+</div>
+
+<div class="footer">
+ Zehra Türkarslan · CV & Portfolio
+</div>
+
+</main>
+
+<div class="modal" id="photoModal">
+ <div class="modal-inner">
+  <button class="close" id="closeModal">×</button>
+  <img id="modalImage" src="" alt="Büyütülmüş fotoğraf">
+ </div>
+</div>
+
+<script>
+
+let currentLang='tr';
+
+const langBtn=document.getElementById('langBtn');
+
+function setLanguage(lang) {
+ currentLang=lang;
+ document.documentElement.lang=lang;
+
+ document.querySelectorAll('[data-tr][data-en]').forEach(el=>{
+  el.textContent=el.dataset[lang];
+ });
+
+ langBtn.textContent=lang==='tr'?'🇬🇧 English':'🇹🇷 Türkçe';
+}
+
+langBtn.addEventListener('click',()=>{
+ setLanguage(currentLang==='tr'?'en':'tr');
+});
+
+const aboutToggle=document.getElementById('aboutToggle');
+const aboutContent=document.getElementById('aboutContent');
+
+aboutToggle.addEventListener('click',()=>{
+ const open=aboutContent.classList.toggle('open');
+ aboutToggle.setAttribute('aria-expanded',open);
+ document.getElementById('arrow').textContent=open?'⌃':'⌄';
+});
+
+const modal=document.getElementById('photoModal');
+const modalImage=document.getElementById('modalImage');
+
+document.querySelectorAll('.photo').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  modalImage.src=btn.querySelector('img').src;
+  modal.classList.add('show');
+ });
+});
+
+function closeModal() {
+ modal.classList.remove('show');
+ modalImage.src='';
+}
+
+document.getElementById('closeModal').addEventListener('click',closeModal);
+
+modal.addEventListener('click',e=>{
+ if(e.target===modal)closeModal();
+});
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeModal();
+});
+
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+ const shareData={
+  title:'Zehra Türkarslan | CV',
+  text:'Zehra Türkarslan – Sosyal Hizmet öğrencisi kişisel CV',
+  url:location.href
+ };
+
+ try {
+  if(navigator.share) {
+   await navigator.share(shareData);
+  } else if(navigator.clipboard) {
+   await navigator.clipboard.writeText(location.href);
+   alert('Sayfa bağlantısı kopyalandı.');
+  } else {
+   alert('Paylaşmak için tarayıcının adres çubuğundaki bağlantıyı kopyala.');
+  }
+ } catch(err) {
+  if(err.name!=='AbortError') {
+   alert('Paylaşım şu anda kullanılamıyor.');
+  }
+ }
+});
+
+</script>
+
+</body>
+</html>
